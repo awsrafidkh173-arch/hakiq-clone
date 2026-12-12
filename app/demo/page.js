@@ -12,8 +12,6 @@ export default function DemoPage() {
   
   useEffect(() => {
     async function load() {
-      );
-
       const { data, error } = await supabase
         .from("lectures")
         .select("id, title_ar, course_id, courses(name_ar)")
