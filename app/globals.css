@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Inter:wght@400;500;600;700&display=swap');
+
+html,
+body {
+  background: #F6F3FB;
+  color: #1C1230;
+}
+
+[dir="rtl"] body {
+  font-family: "Tajawal", system-ui, sans-serif;
+}
+
+[dir="ltr"] body {
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.btn-primary {
+  background: #54309C;
+  color: white;
+  border-radius: 10px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: #3A1F73;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.card {
+  background: white;
+  border: 1px solid #E3DCF2;
+  border-radius: 14px;
+}
+
+.input {
+  border: 1px solid #E3DCF2;
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  width: 100%;
+  background: white;
+}
+
+.input:focus {
+  outline: 2px solid #54309C;
+  outline-offset: 1px;
+}
