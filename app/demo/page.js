@@ -9,15 +9,28 @@ export default function DemoPage() {
   const { t } = useLang();
   const supabase = createClient();
   const [lectures, setLectures] = useState([]);
+  const [debug, setDebug] = useState("loading...");
 
   useEffect(() => {
     async function load() {
-      // Publicly readable thanks to an RLS policy scoped to lectures marked
-      // is_public_demo = true — see sql/rls_policies.sql.
-      const { data } = await supabase
+      setDebug(
+        "URL=" +
+          process.env.NEXT_PUBLIC_SUPABASE_URL +
+          " | KEY_SET=" +
+          Boolean(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
+      );
+
+      const { data, error } = await supabase
         .from("lectures")
         .select("id, title_ar, course_id, courses(name_ar)")
         .eq("is_public_demo", true);
+
+      if (error) {
+        setDebug((prev) => prev + " | ERROR=" + JSON.stringify(error));
+      } else {
+        setDebug((prev) => prev + " | ROWS=" + (data ? data.length : "null"));
+      }
+
       setLectures(data || []);
     }
     load();
@@ -31,6 +44,10 @@ export default function DemoPage() {
         </Link>
         <h1 className="text-xl font-bold mt-4 mb-1">{t.demoCta}</h1>
         <p className="text-ink/60 mb-6">{t.demoHint}</p>
+
+        <p style={{ color: "red", fontSize: "11px", wordBreak: "break-all" }}>
+          DEBUG: {debug}
+        </p>
 
         <div className="space-y-3">
           {lectures.map((lecture) => (
