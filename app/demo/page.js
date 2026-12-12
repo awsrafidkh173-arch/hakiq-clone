@@ -9,7 +9,7 @@ export default function DemoPage() {
   const { t } = useLang();
   const supabase = createClient();
   const [lectures, setLectures] = useState([]);
-  
+
   useEffect(() => {
     async function load() {
       const { data, error } = await supabase
@@ -17,9 +17,9 @@ export default function DemoPage() {
         .select("id, title_ar, course_id, courses(name_ar)")
         .eq("is_public_demo", true);
 
-     if (error) {
-  console.error(error);
-}
+      if (error) {
+        console.error(error);
+      }
 
       setLectures(data || []);
     }
