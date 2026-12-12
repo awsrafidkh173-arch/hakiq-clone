@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useLang } from "../../lib/i18n";
 import { createClient } from "../../lib/supabaseClient";
 
-export default function LoginPage() {
+function LoginContent() {
   const { t, lang, setLang } = useLang();
   const router = useRouter();
   const params = useSearchParams();
@@ -178,5 +178,13 @@ export default function LoginPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginContent />
+    </Suspense>
   );
 }
